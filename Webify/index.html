@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEBIFY BOOKS - Buy Books Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Arima+Madurai:wght@700&family=Mulish:wght@400;700&family=Arvo:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            line-height: 1.6;
+            color: #000;
+            background: #f5f5f5;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Arvo', serif;
+            color: #d32f2f;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .navbar {
+            background: #fff;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d32f2f;
+            font-family: 'Arima Madurai', cursive;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: #000;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-family: 'Mulish', sans-serif;
+            font-weight: 500;
+        }
+
+        .nav-menu a:hover {
+            color: #d32f2f;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .cart-icon-container {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        .hero {
+            background: url('images/stack-of-books-on-a-brown-background-concept-for-world-book-day-photo.jpg') center/cover;
+            color: white;
+            padding: 100px 20px;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+        }
+
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            animation: typewriter 2.5s steps(45, end) infinite;
+            color: #fff;
+            overflow: hidden;
+            white-space: nowrap;
+            width: fit-content;
+        }
+
+        .hero-content h2 {
+            font-weight: normal;
+            color: #fff;
+            margin-bottom: 2rem;
+        }
+
+        .btn-primary {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 2px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+        }
+
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        .search-section {
+            background: #f5f5f5;
+            padding: 2rem 0;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #000;
+            border-radius: 2px;
+            font-size: 1rem;
+            background: #fff;
+        }
+
+        .search-bar:focus {
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        .featured-books {
+            padding: 3rem 0;
+            background: #f5f5f5;
+        }
+
+        .featured-books h2,
+        .categories h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #fff;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .book-card {
+            background: #fff;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .book-card img {
+            max-height: 200px;
+            width: auto;
+            margin-bottom: 1rem;
+        }
+
+        .book-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .book-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .rating {
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .btn-add {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            border-radius: 2px;
+            transition: background 0.3s;
+        }
+
+        .btn-add:hover {
+            background: #b71c1c;
+        }
+        .qty-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #d32f2f;
+            color: white;
+            padding: 0.5rem;
+            width: 100%;
+            border-radius: 2px;
+        }
+
+        .qty-selector button {
+            background: rgba(255,255,255,0.3);
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            border-radius: 2px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .qty-selector button:hover {
+            background: rgba(255,255,255,0.5);
+        }
+
+        .qty-selector span {
+            color: white;
+            font-weight: bold;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .btn-confirm {
+            background: rgba(255,255,255,0.9) !important;
+            color: #000 !important;
+            margin-left: auto;
+            font-weight: bold;
+        }
+
+        .btn-confirm:hover {
+            background: white !important;
+        }
+        .categories {
+            padding: 8rem 0;
+            background: url('images/backgrond image2.jpg') center/cover;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            max-width: 1500px;
+            
+        }
+
+        .category-item {
+            position: relative;
+            aspect-ratio: 16/11;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+        }
+
+        .category-name {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #d32f2f;
+            text-align: center;
+            z-index: 2;
+            position: relative;
+            transition: opacity 0.3s;
+        }
+
+        .category-image {
+            position: absolute;
+            inset: 0;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0;
+            transform: translateX(-100%);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            z-index: 1;
+        }
+
+        .category-item:hover .category-image {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .category-item:hover .category-name {
+            opacity: 0;
+        }
+
+        .offer-banner {
+            background: #fff;
+            padding: 3rem;
+            text-align: center;
+            margin: 2rem 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .offer-banner h2 {
+            margin-bottom: 1rem;
+        }
+
+        .offer-banner p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        #countdown {
+            font-weight: bold;
+            font-size: 1.3rem;
+            background: rgba(0,0,0,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 2px;
+        }
+
+        .footer {
+            background: #000;
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #888;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #fff;
+        }
+
+        .footer-section p {
+            color: #888;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1rem;
+            text-align: center;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">WEBIFY BOOKS</div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#books">Books</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-right">
+                <div class="cart-icon-container">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>From exams to dreams, <br>we've got books.</h1>
+            <h2>Read more. Learn more. Grow more.</h2><br>
+            <button class="btn-primary" onclick="document.getElementById('books').scrollIntoView({behavior: 'smooth'})">Shop Now</button>
+        </div>
+    </section>
+
+    <section class="search-section">
+        <div class="container">
+            <input type="text" id="searchInput" placeholder="Search books by name or author..." class="search-bar" onkeyup="filterBooks()">
+        </div>
+    </section>
+
+    <section class="featured-books" id="books">
+        <div class="container">
+            <h2>FEATURED BOOKS</h2>
+            <div class="books-grid" id="booksGrid"></div>
+        </div>
+    </section>
+
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2>SHOP BY CATEGORY</h2>
+            <div class="categories-grid">
+                <div class="category-item">
+                    <div class="category-image" style="background-image: url('images/Programming.png');"></div>
+                    <div class="category-name">Programming</div>
+                </div>
+                <div class="category-item">
+                    <div class="category-image" style="background-image: url('images/fiction.jpg');"></div>
+                    <div class="category-name">Fiction</div>
+                </div>
+                <div class="category-item">
+                    <div class="category-image" style="background-image: url('images/Self help.jpg');"></div>
+                    <div class="category-name">Self Help</div>
+                </div>
+                <div class="category-item">
+                    <div class="category-image" style="background-image: url('images/comic.jpg');"></div>
+                    <div class="category-name">Comics</div>
+                </div>
+                <div class="category-item">
+                    <div class="category-image" style="background-image: url('images/science.jpg');"></div>
+                    <div class="category-name">Science</div>
+                </div>
+                <div class="category-item">
+                    <div class="category-image" style="background-image: url('images/history.jpeg');"></div>
+                    <div class="category-name">History</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="offer-banner">
+        <div class="container">
+            <h2>Get 20% Off on All Programming Books</h2>
+            <p>Limited Time Offer - Ends in: <span id="countdown">00:00:00</span></p>
+            <button class="btn-primary" onclick="document.getElementById('books').scrollIntoView({behavior: 'smooth'})">Shop Now</button>
+        </div>
+    </section>
+
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>WEBIFY BOOKS is your ultimate destination for discovering and buying books online. We offer a wide selection of genres and competitive prices.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#books">Books</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>Email: info@webifybooks.com</p>
+                    <p>Phone: 1-800-BOOKS-123</p>
+                    <p>Address: 123 Book Street, Reading City 12345</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <p>
+                        <a href="#">📘</a>
+                        <a href="#">🐦</a>
+                        <a href="#">📷</a>
+                        <a href="#">▶️</a>
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 WEBIFY BOOKS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
